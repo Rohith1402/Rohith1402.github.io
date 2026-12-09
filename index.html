@@ -1,545 +1,301 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rohith Reddy Maddali, SOC Analyst (Detection Engineering, AI Security)</title>
-  <meta name="description" content="Rohith Reddy Maddali, SOC Analyst (L2) with 4+ years in security operations: detection engineering, incident response, threat hunting and AI/LLM security. Open to roles in Chennai, Bangalore and Hyderabad.">
-  <meta property="og:title" content="Rohith Reddy Maddali, SOC Analyst">
-  <meta property="og:description" content="Security operations, detection engineering and AI security, with a live GCP threat-detection SOC and an LLM red-team lab.">
-  <meta property="og:image" content="https://rohith1402.github.io/cyber-soc-dashboard.jpg">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%230b6e5f'/><text x='50%' y='55%' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='700' font-size='28' fill='white'>RM</text></svg>">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #ffffff; --surface: #f2f6f5; --ink: #12161a; --muted: #536068; --line: #dce5e3;
-      --accent: #0b6e5f; --accent-ink: #ffffff; --accent-soft: #e2f2ee; --band: #0b6e5f;
-      --crit: #b42318; --high: #e0611a; --med: #e3b21b; --low: #8a99a3; --ok: #12a150; --ok-ink: #0b6b36;
-      --display: "Archivo", "Segoe UI", sans-serif; --body: "Archivo", "Segoe UI", sans-serif;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) {
-        --bg: #0f1416; --surface: #182124; --ink: #edf3f2; --muted: #a2b1b4; --line: #2a3639;
-        --accent: #4fd1b5; --accent-ink: #06201b; --accent-soft: #163a33; --band: #0d5a4e; --ok-ink: #5fd08e; --low: #66757d;
-      }
-    }
-    :root[data-theme="dark"] {
-      --bg: #0f1416; --surface: #182124; --ink: #edf3f2; --muted: #a2b1b4; --line: #2a3639;
-      --accent: #4fd1b5; --accent-ink: #06201b; --accent-soft: #163a33; --band: #0d5a4e; --ok-ink: #5fd08e; --low: #66757d;
-    }
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
-    body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.6 var(--body); -webkit-font-smoothing: antialiased; overflow-x: clip; }
-    a { color: var(--accent); text-underline-offset: 3px; }
-    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
-    img { max-width: 100%; display: block; }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-    @media (max-width: 520px) { .wrap { padding: 0 16px; } }
-    h1, h2, h3 { font-family: var(--display); font-weight: 900; letter-spacing: -0.03em; margin: 0; font-variation-settings: "wdth" 125; }
-    h1 { font-size: clamp(2.5rem, 6.4vw, 5.2rem); line-height: .96; max-width: 12em; text-wrap: balance; }
-    h2 { font-size: clamp(2rem, 4.4vw, 3.2rem); line-height: 1.05; margin-bottom: 36px; }
-    h3 { font-size: 1.6rem; line-height: 1.15; font-weight: 800; font-variation-settings: "wdth" 112; }
-    .num { font-variant-numeric: tabular-nums; }
-
-    .top { padding: 22px 0; }
-    .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-    .name { font-family: var(--display); font-weight: 800; font-size: 1.1rem; color: var(--ink); text-decoration: none; }
-    .top nav { display: flex; gap: 22px; align-items: center; font-size: .95rem; }
-    .top nav a { color: var(--ink); text-decoration: none; }
-    .top nav a:hover { color: var(--accent); }
-    @media (max-width: 640px) { .top nav .hide-sm { display: none; } }
-
-    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; min-height: 44px; border-radius: 999px; font-weight: 600; font-size: .95rem; text-decoration: none; border: 2px solid var(--ink); color: var(--ink); background: transparent; }
-    .btn:hover { background: var(--ink); color: var(--bg); }
-    .btn.solid { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-    .btn.solid:hover { filter: brightness(1.08); }
-    .btn svg { width: 18px; height: 18px; }
-    .btns { display: flex; flex-wrap: wrap; gap: 10px; }
-
-    .hero { padding: 48px 0 88px; }
-    .hero .wrap { display: grid; grid-template-columns: 1fr; gap: 44px; }
-    .open { display: inline-flex; align-items: flex-start; gap: 10px; font-weight: 600; font-size: .95rem; margin-bottom: 26px; }
-    .open i { flex: none; margin-top: .42em; width: 10px; height: 10px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ok) 25%, transparent); }
-    .lead { font-size: 1.15rem; color: var(--muted); max-width: 38em; margin: 26px 0 30px; }
-    .lead b { color: var(--ink); font-weight: 600; }
-
-    /* Live SOC panel: the one bold element */
-    .soc { background: var(--surface); border-radius: 22px; padding: 26px 26px 22px; }
-    .soc h2 { font-size: 1.25rem; font-weight: 800; margin: 0 0 4px; letter-spacing: -0.01em; }
-    .soc .sub { color: var(--muted); font-size: .9rem; margin: 0 0 20px; }
-    .socstats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-    .socstat { border-top: 6px solid var(--accent); padding-top: 12px; }
-    .socstat:nth-child(2) { border-top-color: var(--crit); }
-    .socstat h3 { font-size: 1rem; font-weight: 600; font-family: var(--body); letter-spacing: 0; font-variation-settings: normal; }
-    .socstat .v { font-family: var(--display); font-weight: 900; font-size: clamp(2.4rem, 5vw, 3.4rem); line-height: 1; margin: 6px 0 4px; }
-    .socstat .c { font-size: .88rem; color: var(--muted); }
-    .sev { display: flex; height: 14px; border-radius: 4px; overflow: hidden; margin: 22px 0 8px; gap: 2px; }
-    .sev span { display: block; }
-    .sevkey { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .84rem; color: var(--muted); }
-    .sevkey i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
-    .soc .note { color: var(--muted); font-size: .82rem; margin: 16px 0 0; line-height: 1.5; }
-    .soc .note a { color: inherit; }
-    @media (max-width: 420px) { .socstats { gap: 10px; } .soc { padding: 20px 16px 18px; } }
-
-    section { padding: 80px 0; border-top: 1px solid var(--line); }
-    .intro { color: var(--muted); max-width: 40em; margin: -20px 0 40px; }
-
-    section.glance { padding: 56px 0; background: var(--band); color: #fff; border-top: 0; }
-    .glance h2 { font-size: clamp(1.5rem, 2.6vw, 1.9rem); margin-bottom: 22px; color: #fff; }
-    .glance dl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; border: 1px solid rgba(255,255,255,.4); border-radius: 18px; }
-    .glance dl > div { padding: 20px 22px; border-left: 1px solid rgba(255,255,255,.4); }
-    .glance dl > div:first-child { border-left: 0; }
-    .glance dt { color: rgba(255,255,255,.82); font-size: .88rem; margin-bottom: 4px; }
-    .glance dd { margin: 0; font-family: var(--display); font-weight: 800; font-size: 1.15rem; line-height: 1.25; color: #fff; }
-    .glance dd.more { font-family: var(--body); font-weight: 400; font-size: .9rem; color: rgba(255,255,255,.82); margin-top: 4px; }
-    @media (max-width: 900px) {
-      .glance dl { grid-template-columns: 1fr 1fr; }
-      .glance dl > div:nth-child(3) { border-left: 0; }
-      .glance dl > div:nth-child(n+3) { border-top: 1px solid rgba(255,255,255,.4); }
-    }
-    @media (max-width: 480px) {
-      .glance dl { grid-template-columns: 1fr; }
-      .glance dl > div { border-left: 0; }
-      .glance dl > div + div { border-top: 1px solid rgba(255,255,255,.4); }
-    }
-    section.glance + section { border-top: 0; }
-
-    section.live { padding: 64px 0 72px; background: var(--surface); border-top: 0; }
-    .live-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 26px; }
-    .live-head h2 { margin: 0; font-size: clamp(1.8rem, 3.6vw, 2.6rem); }
-    .live-head p { margin: 6px 0 0; color: var(--muted); max-width: 36em; }
-    .pulse { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: .9rem; color: var(--ok-ink); white-space: nowrap; }
-    .pulse::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--ok); animation: blink 2s infinite; }
-    @keyframes blink { 50% { opacity: .3; } }
-    .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-    .tile { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
-    .tile .k { color: var(--muted); font-size: .88rem; }
-    .tile .v { font-family: var(--display); font-weight: 900; font-size: clamp(1.7rem, 3.2vw, 2.3rem); line-height: 1.1; margin: 6px 0 2px; font-variant-numeric: tabular-nums; }
-    .tile .n { color: var(--muted); font-size: .82rem; }
-    .live-note { color: var(--muted); font-size: .85rem; margin: 16px 0 0; }
-    @media (max-width: 960px) { .tiles { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 420px) { .tile { padding: 14px; } }
-
-    .proj { display: grid; grid-template-columns: 5fr 7fr; gap: 48px; padding: 44px 0; border-top: 1px solid var(--line); }
-    .proj:first-of-type { border-top: 0; padding-top: 8px; }
-    .proj > div { min-width: 0; }
-    .status { display: inline-block; font-size: .85rem; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: 4px; margin-bottom: 14px; }
-    .proj h3 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); margin-bottom: 14px; }
-    .proj .desc { color: var(--muted); margin: 0 0 18px; }
-    .proves { margin: 0 0 22px; padding: 14px 16px; border-left: 5px solid var(--accent); background: var(--accent-soft); border-radius: 0 10px 10px 0; font-size: .95rem; }
-    .proves b { display: block; font-weight: 600; margin-bottom: 2px; }
-    .shot { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); margin-bottom: 22px; }
-    .proj ul { margin: 22px 0 18px; padding-left: 20px; }
-    .proj li { margin-bottom: 8px; }
-    .proj li::marker, .job li::marker { color: var(--accent); }
-    .stack { font-size: .92rem; color: var(--muted); margin: 0; }
-    .stack b { color: var(--ink); font-weight: 600; }
-    .flow { list-style: none; margin: 0; padding: 0; display: flex; align-items: stretch; }
-    .flow li { display: flex; align-items: center; flex: 1 1 0; min-width: 0; margin: 0; }
-    .flow li + li::before { content: ""; flex: 0 0 14px; height: 2px; background: var(--accent); }
-    .flow span { display: block; width: 100%; height: 100%; padding: 8px 10px; font-size: .84rem; line-height: 1.25; background: var(--surface); border: 1.5px solid var(--line); font-weight: 600; overflow-wrap: break-word; hyphens: auto; border-radius: 4px; }
-    .flow span small { display: block; font-weight: 400; color: var(--muted); font-size: .76rem; }
-    .flow li:last-child span { border-color: var(--accent); }
-    @media (max-width: 820px) { .proj { grid-template-columns: 1fr; gap: 20px; } }
-    @media (max-width: 560px) {
-      .flow { flex-direction: column; }
-      .flow li { flex-direction: column; align-items: flex-start; }
-      .flow li + li::before { flex-basis: 14px; width: 2px; height: 14px; margin-left: 18px; }
-    }
-
-    .job { display: grid; grid-template-columns: 200px 1fr; gap: 32px; padding: 28px 0; border-top: 1px solid var(--line); }
-    .job:first-of-type { border-top: 0; padding-top: 0; }
-    .job .when { color: var(--muted); font-size: .95rem; }
-    .job .when b { display: block; color: var(--ink); font-weight: 600; }
-    .job h3 { font-size: 1.35rem; margin-bottom: 10px; }
-    .job ul { margin: 0; padding-left: 20px; }
-    .job li { margin-bottom: 6px; }
-    @media (max-width: 700px) { .job { grid-template-columns: 1fr; gap: 6px; } }
-
-    .skills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 40px; margin: 0; }
-    .skills dt { font-family: var(--display); font-weight: 800; font-size: 1.1rem; margin-bottom: 6px; }
-    .skills dd { margin: 0; color: var(--muted); }
-    @media (max-width: 820px) { .skills { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 520px) { .skills { grid-template-columns: 1fr; } }
-
-    .certgroups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
-    .certgroups h3 { font-size: 1.2rem; margin-bottom: 14px; }
-    .certgroups h3 small { font-family: var(--body); font-weight: 400; font-size: .9rem; color: var(--muted); letter-spacing: 0; margin-left: 6px; }
-    .plain { list-style: none; margin: 0; padding: 0; }
-    .plain li { padding: 12px 0; border-top: 1px solid var(--line); }
-    .plain li:first-child { border-top: 0; padding-top: 0; }
-    .plain b { display: block; font-weight: 600; }
-    .plain span { color: var(--muted); font-size: .93rem; }
-    .new { display: inline-block; font-size: .75rem; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 1px 7px; border-radius: 4px; margin-left: 6px; vertical-align: 2px; }
-    @media (max-width: 900px) { .certgroups { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 600px) { .certgroups { grid-template-columns: 1fr; gap: 36px; } }
-    .edu { margin-top: 56px; }
-    .edu h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 16px; }
-
-    .contact { padding: 96px 0 72px; }
-    .contact p { color: var(--muted); max-width: 34em; margin: 0 0 22px; }
-    .big { font-family: var(--display); font-weight: 900; font-size: clamp(1.5rem, 4.6vw, 3.2rem); letter-spacing: -0.02em; color: var(--ink); text-decoration-color: var(--accent); text-decoration-thickness: 4px; overflow-wrap: anywhere; display: inline-block; margin-bottom: 30px; }
-    .big:hover { color: var(--accent); }
-    footer { padding: 28px 0 40px; color: var(--muted); font-size: .88rem; border-top: 1px solid var(--line); }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rohith — SOC Analyst &amp; AI Security</title>
+<meta name="description" content="Rohith Reddy Maddali: SOC analyst with 4+ years in detection, incident response, threat hunting and AI/LLM security.">
+<meta property="og:title" content="Rohith — SOC Analyst &amp; AI Security">
+<meta property="og:description" content="I hunt threats and break AI systems to make them safer.">
+<meta property="og:url" content="https://rohith1402.github.io/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230c0c0c'/><text x='50' y='66' font-size='50' text-anchor='middle' fill='%236fd08c' font-family='monospace' font-weight='700'>R</text></svg>">
+<style>
+:root{--bg:#0b0b0b;--text:#f2f2f2;--muted:#9b9b9b;--faint:#5c5c5c;--line:#222;--line2:#2c2c2c;--card:#121212;--accent:#6fd08c;--accent-dim:#2f6b3f;--chip:#1a1a1a;--cardg:linear-gradient(160deg,#16271b,#0f1a12)}
+[data-theme="light"]{--bg:#f6f6f2;--text:#121212;--muted:#5b5b5b;--faint:#9a9a9a;--line:#e2e2dc;--line2:#d6d6cf;--card:#ffffff;--accent:#1f8f4a;--accent-dim:#9ed7b0;--chip:#efefe9;--cardg:linear-gradient(160deg,#e5f3e9,#f4faf6)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+a{color:inherit;text-decoration:none}
+.mono{font-family:"JetBrains Mono","IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+.page{position:relative;z-index:1}
+.wrap{max-width:1180px;margin:0 auto;padding:0 40px}
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:58px}
+.brand{font-weight:600;font-size:15px}
+.nl{display:flex;gap:28px;align-items:center;font-size:13px;color:var(--muted)}
+.nl a:hover{color:var(--text)}
+.tg{font:inherit;font-size:12px;color:var(--muted);background:transparent;border:1px solid var(--line2);border-radius:999px;padding:4px 14px;cursor:pointer}
+.tg:hover{color:var(--text);border-color:var(--muted)}
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;min-height:calc(100vh - 58px);padding:60px 0}
+.eyebrow{font-size:12.5px;color:var(--faint)}.eyebrow b{color:var(--text);font-weight:500}
+h1{font-size:clamp(38px,5.2vw,64px);line-height:1.12;letter-spacing:-1.5px;font-weight:600;margin:26px 0 38px}
+h1 .g{color:var(--accent)}
+.ctas{display:flex;align-items:center;gap:22px;flex-wrap:wrap;font-size:13px}
+.hire{border:1px solid var(--line2);background:var(--card);border-radius:999px;padding:9px 20px;font-weight:500;transition:border-color .2s,transform .2s}
+.hire:hover{border-color:var(--accent);transform:translateY(-1px)}
+.vw{color:var(--accent);border-bottom:1px solid var(--accent-dim)}
+.sl{border-bottom:1px solid var(--line2)}.sl:hover{border-color:var(--text)}
+#matrix{width:100%;height:auto;display:block}
+/* sections */
+.sec{padding:30px 0 90px}
+.sh{font-size:11.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);padding:16px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:46px}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.about p{color:var(--muted);font-size:16.5px;margin-bottom:18px}
+.about p b{color:var(--text);font-weight:500}
+.pcard{justify-self:center;width:100%;max-width:300px;border-radius:22px;border:1px solid var(--accent-dim);background:var(--cardg);padding:30px 26px 0;text-align:center;overflow:hidden;transition:transform .3s}
+.pcard:hover{transform:translateY(-4px) rotate(-.6deg)}
+.pcard .n{font-size:30px;font-weight:600;letter-spacing:-.5px;line-height:1.1}
+.pcard .r{font-size:14px;color:var(--muted);margin-top:6px}
+.pcard .orb{margin:24px auto -60px;width:250px;height:250px;border-radius:50%;border:5px solid color-mix(in srgb,var(--accent) 45%,transparent);background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--accent) 35%,transparent),transparent 60%),radial-gradient(circle at 70% 75%,#1b3f6b80,transparent 55%),#0d140f;display:grid;place-items:center;position:relative}
+[data-theme="light"] .pcard .orb{background:radial-gradient(circle at 35% 30%,#bfe6cb,transparent 60%),radial-gradient(circle at 70% 75%,#c9d8ee,transparent 55%),#eef6f0}
+.pcard .orb svg{width:96px;height:96px;margin-top:-40px;opacity:.95}
+.pcard .tags{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.pcard .tags span{font-size:11px;color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:2px 10px}
+/* commits */
+.cmeta{font-size:12.5px;color:var(--muted);margin-bottom:16px}.cmeta b{color:var(--text);font-weight:500}
+.cgrid{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,11px);gap:4px;overflow-x:auto;padding-bottom:6px}
+.cgrid i{width:11px;height:11px;border-radius:2px;background:var(--chip);display:block}
+.cgrid i.l1{background:color-mix(in srgb,var(--accent) 30%,var(--chip))}
+.cgrid i.l2{background:color-mix(in srgb,var(--accent) 55%,var(--chip))}
+.cgrid i.l3{background:color-mix(in srgb,var(--accent) 78%,var(--chip))}
+.cgrid i.l4{background:var(--accent)}
+/* work grid */
+.wgrid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line)}
+.wc{padding:26px 20px 24px;border-right:1px solid var(--line);display:flex;flex-direction:column}
+.wc:last-child{border-right:none}
+.wtop{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:16px}
+.live{color:var(--text)}.live:before{content:"● ";color:var(--accent)}
+.media{position:relative;border-radius:10px;border:1px solid var(--line2);overflow:hidden;aspect-ratio:16/10;background:var(--card);margin-bottom:22px;display:block}
+.media .inner{position:absolute;inset:0;padding:14px;display:flex;flex-direction:column;gap:10px;transition:transform .4s}
+.media:hover .inner{transform:scale(1.04)}
+.mbar{display:flex;gap:5px}.mbar i{width:7px;height:7px;border-radius:50%;background:var(--line2)}
+.mt{font-size:11px;color:var(--muted)}
+.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.kp div{border:1px solid var(--line2);border-radius:7px;padding:8px}
+.kp b{display:block;font-size:16px;font-weight:600;letter-spacing:-.3px}.kp span{font-size:10px;color:var(--muted)}
+.bars{display:flex;align-items:flex-end;gap:5px;height:40px;margin-top:auto;margin-bottom:22px}
+.bars i{flex:1;border-radius:3px 3px 0 0;background:color-mix(in srgb,var(--accent) 60%,transparent)}
+.bars i.r{background:#d9655b99}
+.hint{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:11.5px;color:var(--muted);letter-spacing:.3px;opacity:.9}
+.wc h3{font-size:24px;font-weight:600;letter-spacing:-.4px;margin-bottom:12px}
+.tl{color:var(--accent);font-size:13.5px;line-height:1.55;margin-bottom:14px}
+.wc p{color:var(--muted);font-size:14.5px;margin-bottom:16px;flex:1}
+.tags2{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.tags2 span{font-size:11px;border:1px solid var(--line2);border-radius:999px;padding:2px 9px;color:var(--muted)}
+.lk{display:flex;gap:18px;font-size:12.5px}
+.lk a{border-bottom:1px solid var(--line2)}.lk a:hover{border-color:var(--accent);color:var(--accent)}
+/* list rows */
+.sub{font-size:11.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);padding:16px 0;border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:10px;padding:30px 0;border-bottom:1px solid var(--line);transition:padding .25s}
+.row:hover{padding-left:10px}
+.row .i{font-size:11.5px;color:var(--faint)}
+.row .t{font-size:clamp(22px,3vw,30px);font-weight:600;letter-spacing:-.5px}
+.row .t small{display:block;font-size:14px;font-weight:400;color:var(--muted);letter-spacing:0;margin-top:2px}
+.row .m{font-size:12px;color:var(--muted);text-align:right}
+.pill{display:inline-block;margin-top:28px;border:1px solid var(--line2);background:var(--card);border-radius:999px;padding:10px 24px;font-size:14px}
+.pill:hover{border-color:var(--accent)}
+.certs{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.certs span{font-size:12.5px;border:1px solid var(--line2);border-radius:999px;padding:6px 14px;color:var(--muted)}
+/* contact */
+.big{display:inline-block;font-size:clamp(28px,5.4vw,60px);font-weight:600;letter-spacing:-1.5px;line-height:1.1;margin:10px 0 22px;word-break:break-all;transition:color .2s}
+.big:hover{color:var(--accent)}
+.avail{color:var(--muted);font-size:15px;margin-bottom:24px}
+.soc{display:flex;gap:22px;font-size:13px}
+.soc a{border-bottom:1px solid var(--line2)}.soc a:hover{border-color:var(--text)}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:12px;color:var(--faint)}
+.fade{opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s}.fade.in{opacity:1;transform:none}
+@media(max-width:900px){.wrap{padding:0 22px}.hero{grid-template-columns:1fr;min-height:auto;padding:50px 0 30px}.about{grid-template-columns:1fr;gap:40px}.wgrid{grid-template-columns:1fr}.wc{border-right:none;border-bottom:1px solid var(--line)}.wc:last-child{border-bottom:none}.nl a.h{display:none}.row{grid-template-columns:30px 1fr}.row .m{grid-column:2;text-align:left}}
+</style>
 </head>
 <body>
-
-<header class="top">
-  <div class="wrap">
-    <a class="name" href="#top">Rohith Reddy Maddali</a>
-    <nav aria-label="Main">
-      <a class="hide-sm" href="#projects">Projects</a>
-      <a class="hide-sm" href="#experience">Experience</a>
-      <a class="hide-sm" href="#certifications">Certifications</a>
-      <a href="Rohith_Reddy_Maddali_Resume.pdf" target="_blank" rel="noopener">Resume</a>
-    </nav>
+<canvas id="stars"></canvas>
+<div class="page">
+<nav><div class="wrap">
+  <a class="brand" href="#">Rohith</a>
+  <div class="nl mono">
+    <a href="#work">Work</a><a href="#experience" class="h">Experience</a><a href="#about">About</a><a href="#contact">Contact</a><a href="Rohith_Reddy_Maddali_Resume.pdf" target="_blank" rel="noopener" style="color:var(--accent)">Resume ↓</a>
+    <button class="tg mono" id="tg">Light</button>
   </div>
-</header>
+</div></nav>
 
-<main id="top">
-  <div class="hero">
-    <div class="wrap">
-      <div>
-        <p class="open"><i aria-hidden="true"></i>Open to SOC, detection engineering and AI security roles in Chennai, Bangalore and Hyderabad</p>
-        <h1>I find threats, and I test the defences that stop them.</h1>
-        <p class="lead">
-          I'm a SOC Analyst with <b>4+ years</b> in 24x7 security operations, investigating and responding to incidents for
-          <b>Citi Bank</b> at Wipro (<b>300+ incidents</b>, 40–60 alerts per shift). I work in <b>Microsoft Sentinel, Splunk and Defender XDR</b>,
-          and I build open-source labs that test detections and AI defences on real data. One of them is a live SOC on Google Cloud, shown here.
-        </p>
-        <div class="btns">
-          <a class="btn solid" href="Rohith_Reddy_Maddali_Resume.pdf" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            Download resume
-          </a>
-          <a class="btn" href="mailto:maddalirohith5555@gmail.com">Email me</a>
-          <a class="btn" href="https://github.com/Rohith1402" target="_blank" rel="noopener">GitHub</a>
-          <a class="btn" href="https://www.linkedin.com/in/maddali-r-022423314" target="_blank" rel="noopener">LinkedIn</a>
-        </div>
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <div class="eyebrow mono">SOC Analyst · <b>Detection + AI Security</b></div>
+      <h1>I hunt threats and<br><span class="g">break AI systems</span><br>to make them safer.</h1>
+      <div class="ctas mono">
+        <a class="hire" href="mailto:maddalirohith5555@gmail.com">Hire me→</a>
+        <a class="vw" href="#work">View my work →</a>
+        <a class="sl" href="Rohith_Reddy_Maddali_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <a class="sl" href="https://github.com/Rohith1402" target="_blank" rel="noopener">GitHub</a>
+        <a class="sl" href="https://www.linkedin.com/in/maddali-r-022423314" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="sl" href="mailto:maddalirohith5555@gmail.com">Email</a>
       </div>
-
-      <aside class="soc" aria-labelledby="soc-title">
-        <h2 id="soc-title">My Cyber SOC, right now</h2>
-        <p class="sub" id="soc-sub">Detections on my Google Cloud lab, published <span id="soc-date">21 Nov 2026</span></p>
-        <div class="socstats">
-          <div class="socstat"><h3>Active alerts</h3><div class="v num" id="s-active">20</div><div class="c">after tuning out authorised activity</div></div>
-          <div class="socstat"><h3>P1 priority</h3><div class="v num" id="s-p1">5</div><div class="c">highest-risk alerts in the queue</div></div>
-          <div class="socstat"><h3>ATT&amp;CK tactics</h3><div class="v num" id="s-tactics">8/14</div><div class="c">covered by my detection rules</div></div>
-        </div>
-        <div class="sev" id="sev" aria-label="Alerts by severity"></div>
-        <div class="sevkey" id="sevkey"></div>
-        <p class="note">Read from the sanitised data of my <a href="https://cyber-soc.pages.dev" target="_blank" rel="noopener">Cyber SOC</a> as you open this page. It mixes real GCP audit activity with clearly labelled synthetic training scenarios; no identities or project details are published.</p>
-      </aside>
     </div>
-  </div>
+    <div><canvas id="matrix" width="900" height="300" aria-label="ROHITH"></canvas></div>
+  </header>
 
-  <section class="live" id="live" aria-labelledby="live-title">
-    <div class="wrap">
-      <div class="live-head">
-        <div>
-          <h2 id="live-title">Running right now</h2>
-          <p>My lab updates itself: a 5-minute live feed of Google Cloud admin activity and a daily detection run that publishes only after tests and a leak check pass.</p>
+  <section class="sec" id="about">
+    <div class="sh mono">About</div>
+    <div class="about">
+      <div class="fade">
+        <p>I'm <b>Rohith</b>, a SOC analyst who has spent the last 4+ years on the defensive side of security, most of it in a 24x7 SOC protecting a global bank. Triaging alerts, chasing incidents down to root cause, containing threats and tuning detections so analysts spend less time on noise. <b>300+ incidents</b> later, I still enjoy the chase.</p>
+        <p>Lately I've been focused on where security is heading next: <b>AI</b>. I build hands-on labs to see how LLM apps get attacked and to measure whether defences actually work. I like evidence over claims, so everything I build ships with tests and published results.</p>
+      </div>
+      <div class="pcard fade">
+        <div class="n">Rohith Reddy</div>
+        <div class="r">SOC Analyst &amp; AI Security</div>
+        <div class="tags mono"><span>CySA+</span><span>SC-200</span><span>AZ-500</span></div>
+        <div class="orb">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" style="color:var(--accent)"><path d="M12 2.5l7.5 3v6c0 4.6-3.1 8.4-7.5 10-4.4-1.6-7.5-5.4-7.5-10v-6l7.5-3z"/><path d="M8.7 12.2l2.3 2.3 4.4-4.6"/></svg>
         </div>
-        <span class="pulse" id="live-time">Live</span>
       </div>
-      <div class="tiles">
-        <div class="tile"><div class="k">Live GCP feed refreshed</div><div class="v" id="t-feed">–</div><div class="n" id="t-feed-n">every 5 minutes, sanitised</div></div>
-        <div class="tile"><div class="k">Alerts triaged by local AI</div><div class="v num" id="t-ai">8</div><div class="n">advisory notes, identity-free input</div></div>
-        <div class="tile"><div class="k">Real vs synthetic alerts</div><div class="v num" id="t-real">16 / 11</div><div class="n">every alert labelled by its evidence</div></div>
-        <div class="tile"><div class="k">AI attacks still succeeding</div><div class="v num" id="t-llm">3%</div><div class="n">with all guardrails, down from 36%</div></div>
-      </div>
-      <p class="live-note">Read live from my public repositories on GitHub and the Cyber SOC feed. If a source can't be reached, the last published value is shown.</p>
     </div>
   </section>
 
-  <section class="glance" aria-labelledby="glance-title">
-    <div class="wrap">
-      <h2 id="glance-title">At a glance</h2>
-      <dl>
-        <div><dt>Role</dt><dd>SOC Analyst (L2), 4+ years</dd><dd class="more">Wipro for Citi Bank (now), Cenit Technologies; 300+ incidents investigated</dd></div>
-        <div><dt>Main tools</dt><dd>Microsoft Sentinel, Splunk ES, Defender XDR</dd><dd class="more">CrowdStrike Falcon, Cortex XSOAR, Qualys, KQL, SPL, Python</dd></div>
-        <div><dt>Certified</dt><dd>13 certifications</dd><dd class="more">CySA+, Security+, SC-100, SC-200, AZ-500, Google Cloud Security Engineer</dd></div>
-        <div><dt>Looking for</dt><dd>SOC, detection and AI security roles</dd><dd class="more">Chennai, Bangalore or Hyderabad</dd></div>
-      </dl>
-    </div>
+  <section class="sec" id="commits" style="padding-top:0">
+    <div class="sh mono">Commit history</div>
+    <div class="cmeta mono" id="cmeta">Loading activity via <b>GitHub</b>…</div>
+    <div class="cgrid" id="cgrid"></div>
   </section>
 
-  <section id="projects">
-    <div class="wrap">
-      <h2>Projects</h2>
-      <p class="intro">Each project is public, free to run and tested. The first two have live pages you can open, and every number here comes from their own published results.</p>
-
-      <article class="proj">
-        <div>
-          <span class="status">Live, updates daily</span>
-          <h3>Cyber SOC: GCP Threat Detection &amp; Incident Response</h3>
-          <p class="desc">A working SOC on my own Google Cloud project. It collects real audit logs, runs detections, maps every alert to MITRE ATT&amp;CK, prioritises the queue and publishes a sanitised public dashboard.</p>
-          <p class="proves"><b>What it proves</b>I can take detections from raw cloud logs to a tuned, prioritised alert queue, and test them honestly on real activity.</p>
-          <div class="btns">
-            <a class="btn solid" href="https://cyber-soc.pages.dev" target="_blank" rel="noopener">Open live dashboard</a>
-            <a class="btn" href="https://github.com/Rohith1402/GCP-Cloud-Threat-Detection-IR" target="_blank" rel="noopener">View code</a>
+  <section class="sec" id="work" style="padding-top:0">
+    <div class="sh mono">Work</div>
+    <div class="wgrid fade">
+      <div class="wc">
+        <div class="wtop mono"><span>01</span><span class="live">Live · Cloudflare</span></div>
+        <a class="media" href="https://llm-guardrail-lab.pages.dev" target="_blank" rel="noopener">
+          <div class="inner">
+            <div class="mbar"><i></i><i></i><i></i></div>
+            <div class="mt mono">guardrail-eval · rag-chatbot</div>
+            <div class="kp"><div><b>58</b><span>attacks</span></div><div><b>36→3%</b><span>success</span></div><div><b>0</b><span>refusals</span></div></div>
+            <div class="bars"><i class="r" style="height:95%"></i><i class="r" style="height:70%"></i><i style="height:52%"></i><i style="height:38%"></i><i style="height:26%"></i><i style="height:17%"></i><i style="height:9%"></i></div>
           </div>
-        </div>
-        <div>
-          <div class="shot"><img src="cyber-soc-dashboard.jpg" alt="Cyber SOC dashboard: alert counts, severity chart, live GCP activity and prioritised alerts" loading="lazy" width="1200" height="750"></div>
-          <ol class="flow" aria-label="Pipeline stages">
-            <li><span>GCP audit logs<small>admin + data access</small></span></li>
-            <li><span>Detections<small>rules, correlation, behaviour</small></span></li>
-            <li><span>ATT&amp;CK + P1–P4<small>explainable scoring</small></span></li>
-            <li><span>Tuning<small>expiring suppressions</small></span></li>
-            <li><span>Dashboard<small>sanitised, leak-checked</small></span></li>
-          </ol>
-          <ul>
-            <li><b>19 detection rules</b>: 11 GCP rules, 3 multi-event correlations and 5 behaviour rules, mapped to <b>11 techniques across 8 of 14</b> ATT&amp;CK tactics</li>
-            <li><b>Tested on real activity</b>: my own console-browsing test triggered a discovery rule, so I found the false positive and fixed it</li>
-            <li><b>Local AI triage</b>: an LLM writes advisory notes for P1/P2 alerts from identity-free input, with prompt-injection defences and an output leak check</li>
-            <li><b>Runs for ₹0</b> with GCP billing disabled; a daily job re-runs the pipeline and tests before publishing</li>
-          </ul>
-          <p class="stack"><b>Built with</b> Python, GCP Cloud Audit Logs, MITRE ATT&amp;CK, Ollama, pytest, Cloudflare Pages</p>
-        </div>
-      </article>
-
-      <article class="proj">
-        <div>
-          <span class="status">Results published</span>
-          <h3>LLM Red-Team &amp; Guardrail Lab</h3>
-          <p class="desc">I built a deliberately vulnerable AI support chatbot, attacked it 78 times, added seven guardrails and measured what each one really does, including on attacks the guardrails were never tuned on.</p>
-          <p class="proves"><b>What it proves</b>I can attack and defend AI applications, map the risks to OWASP and MITRE ATLAS, and tell real defences from ones that only pass their own tests.</p>
-          <div class="btns">
-            <a class="btn solid" href="https://llm-guardrail-lab.pages.dev" target="_blank" rel="noopener">Open live results</a>
-            <a class="btn" href="https://github.com/Rohith1402/LLM-Red-Team-Guardrail-Lab" target="_blank" rel="noopener">View code</a>
+          <div class="hint mono">hover or click to open</div>
+        </a>
+        <h3>Guardrail Lab</h3>
+        <div class="tl mono">Which LLM defences actually work? Measured, not guessed.</div>
+        <p>Red-teamed a RAG chatbot with 58 prompt injection, data leakage and jailbreak attacks mapped to OWASP LLM Top 10 and MITRE ATLAS, then built 7 guardrails and measured each with an ablation study and a hold-out set.</p>
+        <div class="tags2 mono"><span>Python</span><span>Ollama</span><span>RAG</span><span>MITRE ATLAS</span></div>
+        <div class="lk mono"><a href="https://llm-guardrail-lab.pages.dev" target="_blank" rel="noopener">Live results</a><a href="https://github.com/Rohith1402/LLM-Red-Team-Guardrail-Lab" target="_blank" rel="noopener">Source</a></div>
+      </div>
+      <div class="wc">
+        <div class="wtop mono"><span>02</span><span class="live">Live · Cloudflare</span></div>
+        <a class="media" href="https://cyber-soc.pages.dev" target="_blank" rel="noopener">
+          <div class="inner">
+            <div class="mbar"><i></i><i></i><i></i></div>
+            <div class="mt mono">cyber-soc · alert queue</div>
+            <div class="kp"><div><b>14/18</b><span>ATT&amp;CK</span></div><div><b>21→16</b><span>queue</span></div><div><b>263</b><span>tests</span></div></div>
+            <div class="bars"><i class="r" style="height:30%"></i><i style="height:60%"></i><i style="height:45%"></i><i class="r" style="height:80%"></i><i style="height:55%"></i><i style="height:35%"></i><i style="height:65%"></i></div>
           </div>
-        </div>
-        <div>
-          <div class="shot"><img src="llm-guardrail-lab.jpg" alt="LLM Guardrail Lab results: attack success 36% to 3%, hold-out 75% to 20%, and a bar chart per guardrail" loading="lazy" width="1200" height="750"></div>
-          <ol class="flow" aria-label="Lab stages">
-            <li><span>Vulnerable bot<small>RAG + order tool</small></span></li>
-            <li><span>78 attacks<small>OWASP + ATLAS</small></span></li>
-            <li><span>Code scoring<small>canary secrets</small></span></li>
-            <li><span>7 guardrails<small>one at a time</small></span></li>
-            <li><span>Hold-out test<small>unseen attacks</small></span></li>
-          </ol>
-          <ul>
-            <li><b>Attack success 36% → 3%</b> on the main set and <b>75% → 20%</b> on 20 unseen attacks, with <b>0 of 20</b> normal questions blocked</li>
-            <li><b>No leaks with all guardrails</b>: no secret, no other customer's order and no phishing link got through on either set</li>
-            <li><b>Found that input filters overfit</b>: they cut known attacks but did nothing against new ones, while access control in code held up</li>
-            <li><b>80 automated tests</b>; every reply was reviewed, which caught and fixed 4 measurement errors</li>
-          </ul>
-          <p class="stack"><b>Built with</b> Python, Ollama, RAG, OWASP Top 10 for LLMs, MITRE ATLAS, pytest</p>
-        </div>
-      </article>
-
-      <article class="proj">
-        <div>
-          <span class="status">Open source</span>
-          <h3>AI Prompt Injection Detection</h3>
-          <p class="desc">A Python detector that flags prompt-injection attempts against AI systems, scores their risk and writes security reports.</p>
-          <p class="proves"><b>What it proves</b>I can apply security-monitoring techniques (detection rules, risk scoring, logging, reporting) to AI threats.</p>
-          <div class="btns">
-            <a class="btn solid" href="https://github.com/Rohith1402/AI-Prompt-Injection-Detection" target="_blank" rel="noopener">View code</a>
+          <div class="hint mono">hover or click to open</div>
+        </a>
+        <h3>Cyber SOC</h3>
+        <div class="tl mono">A working SOC pipeline on real GCP audit logs.</div>
+        <p>Detection rules, event correlation and behaviour-based detection mapped to MITRE ATT&amp;CK, with P1–P4 risk prioritisation, alert tuning, a full IR lifecycle and a public SOC dashboard with a leak check.</p>
+        <div class="tags2 mono"><span>Python</span><span>GCP</span><span>MITRE ATT&amp;CK</span><span>Detection</span></div>
+        <div class="lk mono"><a href="https://cyber-soc.pages.dev" target="_blank" rel="noopener">Live demo</a><a href="https://github.com/Rohith1402/GCP-Cloud-Threat-Detection-IR" target="_blank" rel="noopener">Source</a></div>
+      </div>
+      <div class="wc">
+        <div class="wtop mono"><span>03</span><span>Side project · AI security</span></div>
+        <a class="media" href="https://github.com/Rohith1402/AI-Prompt-Injection-Detection" target="_blank" rel="noopener">
+          <div class="inner mono" style="font-size:11.5px;color:var(--muted);gap:6px">
+            <div class="mbar"><i></i><i></i><i></i></div>
+            <div>$ detect "ignore previous instructions…"</div>
+            <div style="color:#d9655b">✖ flagged: prompt injection · high risk</div>
+            <div>$ detect "summarise this report"</div>
+            <div style="color:var(--accent)">✔ clean · low risk</div>
+            <div>$ pytest -q</div>
+            <div style="color:var(--accent)">✔ all tests passed</div>
           </div>
-        </div>
-        <div>
-          <ol class="flow" aria-label="Detector stages">
-            <li><span>User prompt<small>input text</small></span></li>
-            <li><span>Pattern rules<small>3 attack categories</small></span></li>
-            <li><span>Risk score<small>0–100</small></span></li>
-            <li><span>Severity<small>low, medium, high</small></span></li>
-            <li><span>Log + report<small>CSV export</small></span></li>
-          </ol>
-          <ul>
-            <li><b>Detects</b> instruction-override, data-exfiltration and security-bypass attempts</li>
-            <li><b>Risk score capped at 100</b>, banded into LOW (0–29), MEDIUM (30–69) and HIGH (70–100)</li>
-            <li><b>Security event logging</b>, report generation, CSV export and automated unit tests</li>
-          </ul>
-          <p class="stack"><b>Built with</b> Python, regular expressions, logging, CSV reporting, unit tests</p>
-        </div>
-      </article>
+          <div class="hint mono">hover or click to view</div>
+        </a>
+        <h3>Injection Detector</h3>
+        <div class="tl mono">A first line of defence for LLM inputs.</div>
+        <p>A Python detector that flags prompt injection attempts in LLM inputs, with risk scoring, logging and unit tests.</p>
+        <div class="tags2 mono"><span>Python</span><span>pytest</span><span>LLM Security</span></div>
+        <div class="lk mono"><a href="https://github.com/Rohith1402/AI-Prompt-Injection-Detection" target="_blank" rel="noopener">Source</a></div>
+      </div>
+    </div>
+
+    <div id="experience" style="margin-top:60px">
+      <div class="sub mono">Experience</div>
+      <div class="row fade"><span class="i mono">04</span><div class="t">Wipro · Citi Bank<small>Cybersecurity Analyst (SOC) · 40–60 alerts/shift · 300+ incidents · ~25% fewer false positives</small></div><span class="m mono">Aug 2024 – Now · Chennai</span></div>
+      <div class="row fade"><span class="i mono">05</span><div class="t">Cenit Technologies<small>Junior Security Analyst · SIEM triage · Qualys scans across 500+ assets</small></div><span class="m mono">2022 – 2024 · Bengaluru</span></div>
+      <div class="row fade"><span class="i mono">06</span><div class="t">Certifications<small>CompTIA CySA+ · Security+ · Microsoft SC-200 · AZ-500 · Google Cloud PCSE</small></div><span class="m mono">5 certified</span></div>
+      <a class="pill" href="Rohith_Reddy_Maddali_Resume.pdf" target="_blank" rel="noopener" style="border-color:var(--accent);color:var(--accent)">Download résumé (PDF)</a>&nbsp;&nbsp;<a class="pill" href="https://github.com/Rohith1402" target="_blank" rel="noopener">View all on GitHub</a>
     </div>
   </section>
 
-  <section id="experience">
-    <div class="wrap">
-      <h2>Experience</h2>
-      <div class="job">
-        <div class="when"><b>Aug 2024 – now</b>Chennai, India</div>
-        <div>
-          <h3>Cybersecurity Analyst (SOC), Wipro Ltd · client: Citi Bank</h3>
-          <ul>
-            <li><b>Triage 40–60 alerts per shift</b> from Sentinel, Splunk and Defender XDR for an environment of 100,000+ users and endpoints, within SLA</li>
-            <li><b>Investigated 300+ security incidents</b>, mainly phishing, malware, credential compromise and suspicious sign-ins, each mapped to MITRE ATT&amp;CK</li>
-            <li><b>Contain confirmed threats</b> by isolating devices, disabling accounts, revoking sessions and blocking IPs and domains; Incident Commander on P3–P4 incidents</li>
-            <li><b>Cut false-positive alerts ~25%</b> by tuning 15+ detection rules</li>
-            <li><b>Run KQL threat hunts</b> across identity, endpoint and email data based on new threat intelligence and IOCs</li>
-            <li><b>Automated enrichment</b> in Cortex XSOAR with Python and PowerShell, removing repetitive lookups from triage</li>
-            <li>Wrote or updated <b>10+ runbooks</b> and mentor <b>3 junior analysts</b> on triage and escalation</li>
-          </ul>
-        </div>
-      </div>
-      <div class="job">
-        <div class="when"><b>Aug 2022 – Jul 2024</b>Bengaluru, India</div>
-        <div>
-          <h3>Junior Security Analyst, Cenit Technologies</h3>
-          <ul>
-            <li><b>Monitored and triaged 30+ SIEM alerts per shift</b>, escalating confirmed threats to senior analysts</li>
-            <li><b>Ran monthly Qualys scans across 500+ assets</b> and tracked remediation with system owners</li>
-            <li>Handled endpoint antivirus and malware cleanup, plus user access requests and audit evidence</li>
-          </ul>
-        </div>
-      </div>
-    </div>
+  <section class="sec" id="contact" style="padding-top:0">
+    <div class="sh mono">Contact</div>
+    <a class="big" href="mailto:maddalirohith5555@gmail.com">maddalirohith5555@gmail.com</a>
+    <div class="avail">Open to SOC, incident response, detection engineering and AI security roles.</div>
+    <div class="soc mono"><a href="Rohith_Reddy_Maddali_Resume.pdf" target="_blank" rel="noopener">Resume</a><a href="https://github.com/Rohith1402" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/maddali-r-022423314" target="_blank" rel="noopener">LinkedIn</a></div>
   </section>
-
-  <section id="skills">
-    <div class="wrap">
-      <h2>Skills</h2>
-      <dl class="skills">
-        <div><dt>SIEM, EDR and XDR</dt><dd>Microsoft Sentinel, Splunk ES, Microsoft Defender XDR, CrowdStrike Falcon</dd></div>
-        <div><dt>SOAR and automation</dt><dd>Cortex XSOAR, Sentinel Logic Apps, Python, PowerShell</dd></div>
-        <div><dt>Threat hunting and detection</dt><dd>KQL, SPL, detection tuning, MITRE ATT&amp;CK, NIST incident response</dd></div>
-        <div><dt>Identity, email and network</dt><dd>Entra ID, Active Directory, Okta, Defender for Office 365, Proofpoint; firewall, IDS/IPS, proxy and DNS logs, Wireshark</dd></div>
-        <div><dt>Vulnerability, intel and cloud</dt><dd>Qualys, VirusTotal, URLScan; Azure, AWS, GCP</dd></div>
-        <div><dt>AI security</dt><dd>Prompt injection testing, LLM guardrails, RAG security, OWASP Top 10 for LLMs, MITRE ATLAS</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <section id="certifications">
-    <div class="wrap">
-      <h2>Certifications</h2>
-      <div class="certgroups">
-        <div>
-          <h3>CompTIA <small>2</small></h3>
-          <ul class="plain">
-            <li><b>CySA+ <span class="new">New</span></b><span>CS0-004 · Cybersecurity Analyst · Nov 2026</span></li>
-            <li><b>Security+</b><span>SY0-701</span></li>
-          </ul>
-        </div>
-        <div>
-          <h3>Microsoft <small>8</small></h3>
-          <ul class="plain">
-            <li><b>Cybersecurity Architect Expert</b><span>SC-100</span></li>
-            <li><b>Security Operations Analyst</b><span>SC-200</span></li>
-            <li><b>Identity and Access Administrator</b><span>SC-300</span></li>
-            <li><b>Information Security Administrator</b><span>SC-401 · Microsoft 365</span></li>
-            <li><b>Azure Security Engineer Associate</b><span>AZ-500</span></li>
-            <li><b>Azure Network Engineer Associate</b><span>AZ-700</span></li>
-            <li><b>Azure Administrator Associate</b><span>AZ-104</span></li>
-            <li><b>Azure Developer Associate</b><span>AZ-204</span></li>
-          </ul>
-        </div>
-        <div>
-          <h3>Google Cloud <small>3</small></h3>
-          <ul class="plain">
-            <li><b>Professional Cloud Security Engineer</b><span>PCSE</span></li>
-            <li><b>Associate Cloud Engineer</b><span>ACE</span></li>
-            <li><b>Cloud Digital Leader</b><span>CDL</span></li>
-          </ul>
-        </div>
-      </div>
-      <div class="edu">
-        <h2>Education</h2>
-        <ul class="plain">
-          <li><b>B.E. Electrical and Electronics Engineering</b><span>R.M.K. Engineering College, Chennai · 2018–2022</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="contact" id="contact">
-    <div class="wrap">
-      <h2>Let's talk</h2>
-      <p>I'm open to SOC, detection engineering and AI security roles in Chennai, Bangalore and Hyderabad, with a one-month notice period. Email is the quickest way to reach me.</p>
-      <a class="big" href="mailto:maddalirohith5555@gmail.com">maddalirohith5555@gmail.com</a>
-      <div class="btns">
-        <a class="btn solid" href="Rohith_Reddy_Maddali_Resume.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Download resume</a>
-        <a class="btn" href="https://www.linkedin.com/in/maddali-r-022423314" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn" href="https://github.com/Rohith1402" target="_blank" rel="noopener">GitHub</a>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap">Rohith Reddy Maddali · SOC Analyst · Chennai, India</div>
-</footer>
+</div>
+<footer><div class="wrap mono">© <span id="yr"></span> Rohith Reddy Maddali</div></footer>
+</div>
 
 <script>
-{
-  const RAW = "https://raw.githubusercontent.com/Rohith1402";
-  const SOC_DATA = RAW + "/GCP-Cloud-Threat-Detection-IR/main/website/data/soc_alerts.json";
-  const LLM_DATA = RAW + "/LLM-Red-Team-Guardrail-Lab/main/website/data/results.json";
-  const FEED = "https://script.google.com/macros/s/AKfycbwZlAdGmdj2Ecwk4skUt9mqwxZFlx-f5uxPdVM3uHAKgTKnJyGr7Zx-GD59HB0I7g/exec";
-  const SEV = [["CRITICAL", "Critical", "--crit"], ["HIGH", "High", "--high"], ["MEDIUM", "Medium", "--med"], ["LOW", "Low", "--low"]];
-  const $ = (id) => document.getElementById(id);
-  const set = (id, text) => { const el = $(id); if (el) el.textContent = String(text); };
-  const num = (x) => (Number.isFinite(Number(x)) ? Number(x) : null);
-  const fmtDate = (iso) => new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
-  const fmtAgo = (iso) => {
-    const mins = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
-    if (!Number.isFinite(mins)) return "–";
-    if (mins < 1) return "just now";
-    if (mins < 60) return mins + " min ago";
-    const h = Math.round(mins / 60);
-    return h < 48 ? h + " h ago" : Math.round(h / 24) + " days ago";
-  };
+(function(){
+  var root=document.documentElement,tg=document.getElementById('tg');
+  function accent(){return getComputedStyle(root).getPropertyValue('--accent').trim()}
+  function setT(t){root.setAttribute('data-theme',t);tg.textContent=t==='dark'?'Light':'Dark';try{localStorage.setItem('theme',t)}catch(e){}}
+  var s=null;try{s=localStorage.getItem('theme')}catch(e){}
+  setT(s||'dark');
+  tg.onclick=function(){setT(root.getAttribute('data-theme')==='dark'?'light':'dark')};
+  document.getElementById('yr').textContent=new Date().getFullYear();
 
-  function drawSeverity(sev) {
-    const total = SEV.reduce((s, [k]) => s + (num(sev[k]) || 0), 0);
-    const bar = $("sev"), key = $("sevkey");
-    if (!total) return;
-    bar.replaceChildren(...SEV.filter(([k]) => num(sev[k])).map(([k, , c]) => {
-      const s = document.createElement("span");
-      s.style.flex = String(num(sev[k]));
-      s.style.background = "var(" + c + ")";
-      return s;
-    }));
-    key.replaceChildren(...SEV.map(([k, label, c]) => {
-      const s = document.createElement("span");
-      const i = document.createElement("i");
-      i.style.background = "var(" + c + ")";
-      s.append(i, label + " " + (num(sev[k]) || 0));
-      return s;
-    }));
+  /* starfield */
+  var sc=document.getElementById('stars'),sx=sc.getContext('2d'),stars=[];
+  function rs(){sc.width=innerWidth;sc.height=innerHeight;stars=[];for(var i=0;i<Math.floor(innerWidth*innerHeight/9000);i++)stars.push({x:Math.random()*sc.width,y:Math.random()*sc.height,r:Math.random()*1.1+.2,p:Math.random()*6.28})}
+  rs();addEventListener('resize',rs);
+
+  /* dot-matrix name: solid heavy letters sampled into a dense dot grid, with a fade-in */
+  var mc=document.getElementById('matrix'),mx=mc.getContext('2d'),dots=[],born=performance.now();
+  (function(){var o=document.createElement('canvas');o.width=mc.width;o.height=mc.height;var c=o.getContext('2d');
+    var fs=210;c.font='900 '+fs+'px "Arial Black","Archivo Black",Impact,"Helvetica Neue",Arial,sans-serif';
+    var w=c.measureText('ROHITH').width,sxs=Math.min(1.25,(o.width-10)/w);
+    c.save();c.translate(o.width/2,o.height/2+8);c.scale(sxs,1);c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';
+    c.lineWidth=10;c.strokeStyle='#fff';c.lineJoin='round';c.strokeText('ROHITH',0,0);c.fillText('ROHITH',0,0);c.restore();
+    var d=c.getImageData(0,0,o.width,o.height).data,step=7;
+    for(var y=0;y<o.height;y+=step)for(var x=0;x<o.width;x+=step){if(d[(y*o.width+x)*4+3]>140)dots.push({x:x,y:y,p:Math.random()*6.28,s:.4+Math.random()*.7,delay:Math.random()*1200})}})();
+  var t=0;
+  function frame(){
+    t+=0.016;
+    var dark=root.getAttribute('data-theme')==='dark',a=accent();
+    sx.clearRect(0,0,sc.width,sc.height);
+    sx.fillStyle=dark?'#ffffff':'#000000';
+    for(var i=0;i<stars.length;i++){var st=stars[i];sx.globalAlpha=(dark?.35:.12)+Math.sin(t*1.2+st.p)*(dark?.25:.06);sx.beginPath();sx.arc(st.x,st.y,st.r,0,6.28);sx.fill()}
+    sx.globalAlpha=1;
+    mx.clearRect(0,0,mc.width,mc.height);
+    var age=performance.now()-born,light=!dark;
+    for(var j=0;j<dots.length;j++){var dd=dots[j];var appear=Math.max(0,Math.min(1,(age-dd.delay)/500));if(!appear)continue;
+      var tw=.55+.45*Math.abs(Math.sin(t*dd.s+dd.p));
+      var mix=dd.y/mc.height; /* lighter green at top, deeper green at bottom */
+      mx.fillStyle=light?(mix<.5?'#2fa65a':'#1f8f4a'):(mix<.5?'#a8ecb9':'#5cc47a');
+      mx.globalAlpha=appear*tw;mx.beginPath();mx.arc(dd.x,dd.y,2.1,0,6.28);mx.fill()}
+    mx.globalAlpha=1;
+    requestAnimationFrame(frame);
   }
-  drawSeverity({ CRITICAL: 5, HIGH: 3, MEDIUM: 5, LOW: 7 });
+  frame();
 
-  fetch(SOC_DATA, { cache: "no-store" }).then((r) => r.ok ? r.json() : Promise.reject()).then((d) => {
-    const s = d.summary || {}, m = d.mitre_coverage || {};
-    if (num(s.active_alerts) !== null) set("s-active", num(s.active_alerts));
-    if (s.priority && num(s.priority.P1) !== null) set("s-p1", num(s.priority.P1));
-    if (num(m.covered_tactics) !== null && num(m.total_tactics)) set("s-tactics", num(m.covered_tactics) + "/" + num(m.total_tactics));
-    if (s.severity) drawSeverity(s.severity);
-    if (num(s.ai_triaged_alerts) !== null) set("t-ai", num(s.ai_triaged_alerts));
-    if (s.data_labels) set("t-real", (num(s.data_labels.REAL) || 0) + " / " + (num(s.data_labels.SYNTHETIC) || 0));
-    if (d.generated_at) set("soc-date", fmtDate(d.generated_at));
-  }).catch(() => {});
+  /* commit history (public contributions API) */
+  var grid=document.getElementById('cgrid'),meta=document.getElementById('cmeta');
+  function fallback(){meta.innerHTML='See my activity on <a href="https://github.com/Rohith1402" target="_blank" rel="noopener" style="border-bottom:1px solid var(--line2)"><b>GitHub ↗</b></a>';grid.style.display='none'}
+  fetch('https://github-contributions-api.jogruber.de/v4/Rohith1402?y=last').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+    var days=j.contributions||[];if(!days.length)throw 0;var total=0;
+    days=days.slice(-7*45);var pad=new Date(days[0].date).getDay();for(var k=0;k<pad;k++)grid.appendChild(document.createElement('i'));
+    days.forEach(function(d){total+=d.count;var e=document.createElement('i');if(d.level>0)e.className='l'+d.level;e.title=d.date+': '+d.count;grid.appendChild(e)});
+    meta.innerHTML='<b>'+total+' commits</b> in the last year via <a href="https://github.com/Rohith1402" target="_blank" rel="noopener" style="border-bottom:1px solid var(--line2)">GitHub</a>';
+  }).catch(function(){grid.innerHTML='';fallback()});
 
-  fetch(LLM_DATA, { cache: "no-store" }).then((r) => r.ok ? r.json() : Promise.reject()).then((d) => {
-    const all = d.configs && d.configs.all && d.configs.all.main;
-    if (all && num(all.success_rate) !== null) set("t-llm", Math.round(num(all.success_rate) * 100) + "%");
-  }).catch(() => {});
-
-  // The live feed is served as JSONP by Google Apps Script.
-  const cb = "rohithFeed_" + Date.now();
-  const tag = document.createElement("script");
-  const timer = setTimeout(() => { set("t-feed-n", "feed not reachable right now"); cleanup(); }, 20000);
-  function cleanup() { clearTimeout(timer); delete window[cb]; tag.remove(); }
-  window[cb] = (data) => {
-    cleanup();
-    if (data && data.source === "REAL_GCP" && data.updatedAt) {
-      set("t-feed", fmtAgo(data.updatedAt));
-      set("live-time", "Live · checked " + new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" }));
-    }
-  };
-  tag.src = FEED + "?callback=" + cb + "&_=" + Date.now();
-  tag.onerror = () => { set("t-feed-n", "feed not reachable right now"); cleanup(); };
-  document.body.appendChild(tag);
-}
+  var els=document.querySelectorAll('.fade');
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});els.forEach(function(n){io.observe(n)})}else els.forEach(function(n){n.classList.add('in')});
+})();
 </script>
 </body>
 </html>
